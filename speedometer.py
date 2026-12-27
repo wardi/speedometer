@@ -934,13 +934,19 @@ def time_as_units(seconds):
 def readable_time(seconds, columns=None):
     """readable_time(seconds, columns=None) -> string
     return the seconds as a readable string
-    if specified, columns is the maximum length of the returned string"""
+    if specified, columns is the maximum length of the returned string
+
+    >>> readable_time(61.5)
+    '1m 1s'
+    >>> readable_time(61.5, columns=4)
+    '1m'
+    """
 
     out = ""
     for value, suf in time_as_units(seconds):
         new_out = out
         if out: new_out = new_out + ' '
-        new_out = new_out + value + suf
+        new_out = new_out + str(value) + suf
         if columns and len(new_out) > columns: break
         out = new_out
 
